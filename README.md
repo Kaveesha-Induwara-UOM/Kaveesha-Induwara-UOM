@@ -1,16 +1,42 @@
-## Hi there 👋
+# Hi, I'm Kaveesha 👋
 
-<!--
-**Kaveesha-Induwara-UOM/Kaveesha-Induwara-UOM** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+🎓 Electrical Engineering Student at the University of Moratuwa
 
-Here are some ideas to get you started:
+I'm interested in building practical engineering solutions by combining
+electrical engineering, embedded systems, programming, and robotics.
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+## 🔧 Technologies & Tools
+
+- Python
+- C++
+- Arduino
+- ESP32
+- Git & GitHub
+- Electronics
+- Embedded Systems
+
+## 🚀 Currently Learning
+
+- Python & C++
+- Embedded Systems
+- Microcontrollers
+- Robotics & Automation
+- Electronics
+- Control Systems
+
+## 🛠️ Projects
+
+I'm currently building and documenting projects as I develop my
+engineering and programming skills.
+
+## 🎯 Goals
+
+- Build practical engineering projects
+- Develop strong embedded systems skills
+- Explore robotics and automation
+- Combine hardware and software to solve real-world problems
+- Eventually develop my own engineering products
+
+## 📫 Connect With Me
+
+- LinkedIn: Coming soon
