@@ -1,11 +1,11 @@
 # Hi, I'm Kaveesha 👋
 
-🎓 Electrical Engineering Student at the University of Moratuwa
+🎓 Electrical Engineering Student at the University of Moratuwa Sri Lanka
 
 I'm interested in building practical engineering solutions by combining
 electrical engineering, embedded systems, programming, and robotics.
 
-## 🔧 Technologies & Tools
+## 🔧 Technologies I'm Learning & Tools
 
 - Python
 - C++
