@@ -1,0 +1,118 @@
+#include<Servo.h>
+Servo MyServo;
+
+#define EN1 5  
+#define EN2 6  
+#define IN1 7   
+#define IN2 4
+#define IN3 3   
+#define IN4 2
+
+#define TRIG A5
+#define ECHO A4
+
+const int Base_SPEED = 180;
+const int LEFT_SPEED = 108;
+const int RIGHT_SPEED = 128;
+
+int ReadCM(){
+  digitalWrite(TRIG,LOW);
+  delayMicroseconds(2);
+  digitalWrite(TRIG,HIGH);
+  delayMicroseconds(10);
+  digitalWrite(TRIG,LOW);
+
+  unsigned long t = pulseIn(ECHO,HIGH,10000);
+
+  long distance = t*0.034/2 ;
+  if (distance==0) return 100;
+  return distance;
+}
+
+void Forward() {
+  analogWrite(EN1,LEFT_SPEED); analogWrite(EN2,RIGHT_SPEED); 
+  digitalWrite(IN1,HIGH);  digitalWrite(IN2,LOW);
+  digitalWrite(IN3,HIGH);  digitalWrite(IN4,LOW);
+}
+void Backward() {
+  analogWrite(EN1,LEFT_SPEED); analogWrite(EN2,RIGHT_SPEED); 
+  digitalWrite(IN1,LOW);  digitalWrite(IN2,HIGH);
+  digitalWrite(IN3,LOW);  digitalWrite(IN4,HIGH);
+  delay(600);
+}
+void Reverse() {
+  analogWrite(EN1,LEFT_SPEED); analogWrite(EN2,RIGHT_SPEED); 
+  digitalWrite(IN1,LOW);  digitalWrite(IN2,HIGH);
+  digitalWrite(IN3,LOW);  digitalWrite(IN4,HIGH);
+  delay(50);
+}
+void Turn_Right() {
+  analogWrite(EN1,Base_SPEED); analogWrite(EN2,Base_SPEED); 
+  digitalWrite(IN1,LOW);  digitalWrite(IN2,HIGH);
+  digitalWrite(IN3,HIGH);  digitalWrite(IN4,LOW);
+  delay(200);
+}
+void Turn_Left() {
+  analogWrite(EN1,Base_SPEED); analogWrite(EN2,Base_SPEED); 
+  digitalWrite(IN1,HIGH);  digitalWrite(IN2,LOW);
+  digitalWrite(IN3,LOW);  digitalWrite(IN4,HIGH);
+  delay(200);
+}
+void Stop() {
+  analogWrite(EN1,0); analogWrite(EN2,0); 
+  digitalWrite(IN1,LOW);  digitalWrite(IN2,LOW);
+  digitalWrite(IN3,LOW);  digitalWrite(IN4,LOW);
+  delay(400);
+}
+
+void setup() {
+  Serial.begin(9600);
+  MyServo.attach(11);
+  pinMode(EN1,OUTPUT); pinMode(EN2,OUTPUT);
+  pinMode(IN1,OUTPUT); pinMode(IN2,OUTPUT);
+  pinMode(IN3,OUTPUT); pinMode(IN4,OUTPUT);
+  pinMode(TRIG,OUTPUT); pinMode(ECHO,INPUT);
+  
+  
+  MyServo.write(90);
+  delay(2000);
+}
+
+void loop() {
+  MyServo.write(90);
+  delay(500);
+  long d = ReadCM();
+  Serial.print("d = "); Serial.println(d);
+
+  if (d > 30) {
+    Forward();
+    Serial.println("Forward");
+  } else {
+    Reverse();
+    Stop();
+    MyServo.write(0);
+    delay(1000);
+    long d1 = ReadCM();
+    Serial.print("d1 = "); Serial.println(d1);
+    if (d1 > 20) {
+      Turn_Right();
+      Serial.println("Right");
+      Stop();
+    } else {
+      Stop();
+      MyServo.write(180);
+      delay(1000);
+      long d2 = ReadCM();
+      Serial.print("d2 = "); Serial.println(d2);
+      if (d2 > 20) {
+        Turn_Left();
+        Serial.println("Left");
+        Stop();
+      } else {
+        Backward();
+        Serial.println("Backward");
+        Stop();
+      }
+    }
+  }
+}
